@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کافه خونه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #C8102E;
+  --red2: #A50D25;
+  --red3: #7A0A1B;
+  --cream: #FDF8F4;
+  --ink: #1C1410;
+  --ink2: #4A3F38;
+  --ink3: #8A7D74;
+  --line: rgba(28,20,16,.1);
+  --line2: rgba(28,20,16,.06);
+  --white: #FFFFFF;
+  --gold: #C49A3C;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 110%, rgba(200,16,46,.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.hero-badge {
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-badge::before,
+.hero-badge::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+  opacity: .6;
+}
+.hero-name {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -1px;
+  line-height: 1;
+  position: relative;
+}
+.hero-name span {
+  color: var(--red);
+}
+.hero-sub {
+  font-size: .72rem;
+  font-weight: 300;
+  color: rgba(255,255,255,.4);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  position: relative;
+}
+.hero-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--red);
+  margin: 16px auto 0;
+  position: relative;
+}
+
+/* ── NAV ── */
+.nav-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-wrap::-webkit-scrollbar { display: none; }
+.nav {
+  display: flex;
+  min-width: max-content;
+  padding: 0 20px;
+}
+.nav-btn {
+  padding: 16px 22px;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .3px;
+  color: var(--ink3);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.nav-btn .ni {
+  font-size: 15px;
+  opacity: .7;
+}
+.nav-btn:hover { color: var(--red); }
+.nav-btn.on { color: var(--red); border-bottom-color: var(--red); }
+
+/* ── BODY ── */
+.body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+.tab { display: none; }
+.tab.on { display: block; }
+
+/* ── CHAPTER ── */
+.chapter {
+  margin-bottom: 40px;
+}
+.chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.chapter-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chapter-icon svg {
+  width: 18px; height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chapter-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -.2px;
+}
+.chapter-en {
+  font-size: .67rem;
+  font-weight: 400;
+  color: var(--ink3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+/* ── COL LABELS ── */
+.col-labels {
+  display: flex;
+  align-items: center;
+  padding: 0 16px 8px;
+}
+.col-spacer { flex: 1; }
+.col-label {
+  width: 78px;
+  text-align: center;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+/* ── ITEM ── */
+.items {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line2);
+  transition: background .15s;
+  cursor: default;
+}
+.item:last-child { border-bottom: none; }
+.item:hover { background: #FBF6F2; }
+.item-body { flex: 1; min-width: 0; }
+.item-name {
+  font-size: .93rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.item-note {
+  font-size: .72rem;
+  color: var(--ink3);
+  margin-top: 2px;
+  font-weight: 400;
+}
+.price {
+  width: 78px;
+  text-align: center;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--red2);
+  flex-shrink: 0;
+}
+.price.nil {
+  color: var(--line);
+  font-weight: 300;
+  font-size: 1rem;
+}
+
+/* ── GRID LAYOUT FOR COLUMNS ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .hero-name { font-size: 2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-badge">منوی کافه</div>
+  <div class="hero-name">کافه <span>خونه</span></div>
+  <div class="hero-sub">Cafe Khooneh</div>
+  <div class="hero-dot"></div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-wrap">
+  <div class="nav">
+    <button class="nav-btn on" data-t="drinks">
+      <svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      نوشیدنی
+    </button>
+    <button class="nav-btn" data-t="food">
+      <svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      غذا
+    </button>
+    <button class="nav-btn" data-t="dessert">
+      <svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2a5 5 0 0 1 5 5c0 3-5 11-5 11S7 10 7 7a5 5 0 0 1 5-5z"/><circle cx="12" cy="7" r="1.5"/></svg>
+      دسر و شیرینی
+    </button>
+  </div>
+</nav>
+
+<main class="body">
+
+<!-- ════ DRINKS ════ -->
+<div class="tab on" id="t-drinks">
+
+  <!-- کافی بار -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/></svg>
+      </div>
+      <div><div class="chapter-title">کافی بار</div><div class="chapter-en">Coffee Bar</div></div>
+    </div>
+    <div class="col-labels">
+      <div class="col-spacer"></div>
+      <div class="col-label"></div>
+      <div class="col-label">اسپشیال</div>
+    </div>
+    <div class="items">
+      <div class="item"><div class="item-body"><div class="item-name">اسپرسو</div></div><div class="price">۱۷۰</div><div class="price">۲۲۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">امریکانو – آیس امریکانو</div></div><div class="price">۱۷۰</div><div class="price">۲۲۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">تونیک اسپرسو</div></div><div class="price">۲۵۰</div><div class="price nil">—</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">آفوگاتو</div></div><div class="price">۲۸۰</div><div class="price nil">—</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">V60</div></div><div class="price">۳۰۰</div><div class="price nil">—</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">یونانی</div></div><div class="price">۲۰۰</div><div class="price nil">—</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">ترک</div></div><div class="price">۱۹۰</div><div class="price nil">—</div></div>
+    </div>
+  </div>
+
+  <!-- لاته بار -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      </div>
+      <div><div class="chapter-title">لاته بار</div><div class="chapter-en">Latte Bar</div></div>
+    </div>
+    <div class="col-labels">
+      <div class="col-spacer"></div>
+      <div class="col-label"></div>
+      <div class="col-label">اسپشیال</div>
+    </div>
+    <div class="items">
+      <div class="item"><div class="item-body"><div class="item-name">لته <span style="font-size:.75rem;color:var(--ink3);font-weight:400">(medium)</span></div></div><div class="price">۱۹۰</div><div class="price">۲۲۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">لته – آیس لته <span style="font-size:.75rem;color:var(--ink3);font-weight:400">(large)</span></div></div><div class="price">۲۳۰</div><div class="price">۲۶۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">لته – آیس لته طعم‌دار</div><div class="item-note">سیروپ</div></div><div class="price">۲۵۰</div><div class="price">۲۸۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">لته نوتلا</div></div><div class="price">۲۷۰</div><div class="price">۲۹۵</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">لته لوتوس</div></div><div class="price">۲۷۰</div><div class="price">۲۹۵</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">آیس استرابری لته</div><div class="item-note">پوره توت فرنگی</div></div><div class="price">۲۶۰</div><div class="price">۲۸۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">آیس منگو لته</div><div class="item-note">پوره انبه</div></div><div class="price">۲۶۰</div><div class="price">۲۸۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">آیس لوندر</div></div><div class="price">۲۶۰</div><div class="price">۲۸۰</div></div>
+    </div>
+  </div>
+
+  <!-- دو ستون: شیک بار + گرم نوش -->
+  <div class="two-col">
+
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-icon">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="6"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><path d="M4 6h16l-1.58 14.22A2 2 0 0 1 16.44 22H7.56a2 2 0 0 1-1.98-1.78L4 6z"/></svg>
+        </div>
+        <div><div class="chapter-title">شیک بار</div><div class="chapter-en">Shake Bar</div></div>
+      </div>
+      <div class="items">
+        <div class="item"><div class="item-body"><div class="item-name">شیک وانیل</div></div><div class="price">۲۵۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">شیک نوتلا</div></div><div class="price">۳۳۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">شیک بری</div></div><div class="price">۲۹۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">شیک لوتوس</div></div><div class="price">۳۳۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">شیک پاپ کورن</div></div><div class="price">۳۲۰</div></div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div><div class="chapter-title">گرم نوش</div><div class="chapter-en">Hot Drinks</div></div>
+      </div>
+      <div class="items">
+        <div class="item"><div class="item-body"><div class="item-name">هات چاکت</div></div><div class="price">۲۳۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">پینک چاکلت</div></div><div class="price">۲۶۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">هات بنانا چاکلت</div></div><div class="price">۲۷۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">ماسالا</div></div><div class="price">۱۹۸</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">وایت چاکلت</div></div><div class="price">۲۱۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">بیسکومیلک</div></div><div class="price">۲۲۰</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- بار سرد -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 3h18l-2 13H5L3 3z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+      </div>
+      <div><div class="chapter-title">بار سرد</div><div class="chapter-en">Cold Bar</div></div>
+    </div>
+    <div class="items">
+      <div class="item"><div class="item-body"><div class="item-name">آیس چاکلت استرابری</div><div class="item-note">پوره توت فرنگی</div></div><div class="price">۳۲۸</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">رد موهیتو</div></div><div class="price">۲۷۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">رد بری</div></div><div class="price">۳۳۵</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">پینکی پنانا</div></div><div class="price">۳۶۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">پیناکولادا</div></div><div class="price">۳۴۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">دیمن جوس</div></div><div class="price">۳۲۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">رد فایر</div></div><div class="price">۳۱۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">آیس پینک چاکلت</div></div><div class="price">۲۹۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">لیموناد</div></div><div class="price">۲۷۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">موهیتو</div></div><div class="price">۲۸۰</div></div>
+    </div>
+  </div>
+
+  <!-- چای و دمنوش -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+      </div>
+      <div><div class="chapter-title">چای و دمنوش</div><div class="chapter-en">Tea & Infusions</div></div>
+    </div>
+    <div class="items">
+      <div class="item"><div class="item-body"><div class="item-name">چای باقلوا</div></div><div class="price">۲۷۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">چای ایرانی</div></div><div class="price">۹۹</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">چای زعفرون</div></div><div class="price">۱۵۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">چای انگلیسی</div></div><div class="price">۲۲۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">دمنوش خانه</div></div><div class="price">۲۱۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">دمنوش سلامت</div></div><div class="price">۱۹۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">دمنوش بهار</div></div><div class="price">۱۹۰</div></div>
+    </div>
+  </div>
+
+</div><!-- /drinks -->
+
+<!-- ════ FOOD ════ -->
+<div class="tab" id="t-food">
+
+  <!-- صبحانه -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+      </div>
+      <div><div class="chapter-title">صبحانه</div><div class="chapter-en">Breakfast</div></div>
+    </div>
+    <div class="items">
+      <div class="item"><div class="item-body"><div class="item-name">املت ایرانی</div></div><div class="price">۲۵۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">املت فرانسوی</div><div class="item-note">تخم مرغ – نانون – خارج</div></div><div class="price">۳۰۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">املت انگلیسی</div><div class="item-note">لوبیا – سیب زمینی – خارج – شیرو</div></div><div class="price">۴۲۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">سوسیس تخم مرغ</div></div><div class="price">۲۵۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">سوسیس املت</div></div><div class="price">۲۸۰</div></div>
+    </div>
+  </div>
+
+  <!-- مزه + سالاد -->
+  <div class="two-col">
+
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <div><div class="chapter-title">مزه</div><div class="chapter-en">Starters</div></div>
+      </div>
+      <div class="items">
+        <div class="item"><div class="item-body"><div class="item-name">سیمپل سیب</div></div><div class="price">۲۸۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">سیب آلفردو</div></div><div class="price">۳۹۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">سیب گودا</div></div><div class="price">۳۵۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">سیب خانه</div><div class="item-note">مرغ سوخاری – سس بنگ بنگ</div></div><div class="price">۴۰۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">سیب داگ</div></div><div class="price">۳۹۰</div></div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div><div class="chapter-title">سالاد</div><div class="chapter-en">Salads</div></div>
+      </div>
+      <div class="items">
+        <div class="item"><div class="item-body"><div class="item-name">سالاد سزار سوخاری</div></div><div class="price">۵۴۰</div></div>
+        <div class="item"><div class="item-body"><div class="item-name">سالاد سزار گریل</div></div><div class="price">۵۱۰</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- پاستا و پنینی -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+      </div>
+      <div><div class="chapter-title">پاستا و پنینی</div><div class="chapter-en">Pasta & Panini</div></div>
+    </div>
+    <div class="col-labels">
+      <div class="col-spacer"></div>
+      <div class="col-label">تک‌نفر</div>
+      <div class="col-label">دو‌نفر</div>
+    </div>
+    <div class="items">
+      <div class="item"><div class="item-body"><div class="item-name">پاستا آلفردو</div></div><div class="price nil">—</div><div class="price">۴۹۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">پنینی زامبون</div></div><div class="price">۳۷۰</div><div class="price">۵۲۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">پنینی آلفردو</div></div><div class="price">۳۹۰</div><div class="price">۵۴۰</div></div>
+    </div>
+  </div>
+
+</div><!-- /food -->
+
+<!-- ════ DESSERT ════ -->
+<div class="tab" id="t-dessert">
+
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5c0 5-5 11-5 11S7 12 7 7a5 5 0 0 1 5-5z"/></svg>
+      </div>
+      <div><div class="chapter-title">کیک و وافل</div><div class="chapter-en">Cakes & Waffles</div></div>
+    </div>
+    <div class="items">
+      <div class="item"><div class="item-body"><div class="item-name">وافل چاکلت</div><div class="item-note">میوه فصل + نوتلا + بستنی</div></div><div class="price">۳۸۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">فرنچ تست</div><div class="item-note">نون پریوش + میوه فصل + نوتلا</div></div><div class="price">۴۰۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">پنکیک</div><div class="item-note">میوه فصل + نوتلا + بستنی</div></div><div class="price">۳۸۰</div></div>
+      <div class="item"><div class="item-body"><div class="item-name">کپ کیک روز</div></div><div class="price">۲۵۰</div></div>
+    </div>
+  </div>
+
+</div><!-- /dessert -->
+
+</main>
+
+<script>
+const btns = document.querySelectorAll('.nav-btn');
+const tabs = document.querySelectorAll('.tab');
+btns.forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.t;
+  btns.forEach(x => x.classList.remove('on'));
+  tabs.forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('t-' + t).classList.add('on');
+}));
+</script>
+</body>
+</html>
